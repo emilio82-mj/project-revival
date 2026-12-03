@@ -1,0 +1,159 @@
+{
+  "source": "code-archive (Wix headless / Astro, site name Emnoright)",
+  "capabilities": [
+    {
+      "capability": "code: pages and layout (home, explore, about, contact, for-business, help, privacy, terms, 404, login, account, business/product/service detail)",
+      "source": "src/pages, src/layouts, src/components",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "design system (navy/blue/cyan, Sora + Inter, rounded cards, reveal motion)",
+      "source": ".design.md, src/styles/global.css",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "images (logo, mark, hero, category scenes)",
+      "source": "static.wixstatic.com via src/lib/site.ts",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "schema: businesses directory",
+      "source": "Wix CMS collection 'businesses' (seeds/cms.json)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "schema: products catalog",
+      "source": "Wix Stores (seeds/store.json)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "schema: services catalog",
+      "source": "Wix Bookings",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "forms: Contact Emnoright, Register your business",
+      "source": "Wix Forms (seeds/forms.json)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "both forms save to Lovable Cloud; owner reads them in the owner area"
+    },
+    {
+      "capability": "cart and checkout",
+      "source": "Wix eCom cart + Wix-hosted checkout",
+      "outcome": "replace",
+      "status": "verified",
+      "next_action": "order requests verified; online payment not carried over, awaiting the user answer on payments"
+    },
+    {
+      "capability": "service booking",
+      "source": "Wix Bookings availability + booking",
+      "outcome": "replace",
+      "status": "verified",
+      "next_action": "booking requests verified; Wix live calendar availability not carried over"
+    },
+    {
+      "capability": "records: businesses, products, services",
+      "source": "Wix site 25d31f57-\u2026; seeds in archive are empty",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "request exports of Wix CMS businesses, Stores products and Bookings services; archive seeds are empty"
+    },
+    {
+      "capability": "records: form submissions, orders, bookings",
+      "source": "Wix site",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "request exports of Wix form submissions, orders and bookings if any exist"
+    },
+    {
+      "capability": "auth identities (members)",
+      "source": "Wix Members",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "request Wix members export (emails + member IDs); then map original IDs to new accounts on first verified sign-in"
+    },
+    {
+      "capability": "authentication (email + password, email code verification)",
+      "source": "Wix Members custom login form",
+      "outcome": "replace with Lovable authentication",
+      "status": "pending",
+      "next_action": "Lovable Auth set up (email + password, Google, Lovable); controls reach the hosted sign-in; a real sign-in, sign-out and the hosted account page were not exercised from the sandbox"
+    },
+    {
+      "capability": "authorization: account page gate; owner management",
+      "source": "RequireAuth; Wix dashboard",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "guests redirected from /account and /admin; non-admin refused owner area; own-orders-only verified"
+    },
+    {
+      "capability": "owner dashboard (manage listings, read submissions)",
+      "source": "Wix dashboard",
+      "outcome": "replace",
+      "status": "verified",
+      "next_action": "first admin still to be granted: owner signs in once, then names the account"
+    },
+    {
+      "capability": "SEO tags per page and item",
+      "source": "SiteLayout, @wix/seo",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "none"
+    },
+    {
+      "capability": "Symphony review/edit-mark scripts and middleware",
+      "source": "symphony-*.js/mjs, src/middleware.js",
+      "outcome": "drop (source-platform tooling)",
+      "status": "accepted",
+      "next_action": "none"
+    },
+    {
+      "capability": "secrets WIX_CLIENT_*",
+      "source": "README",
+      "outcome": "drop (source-platform runtime)",
+      "status": "accepted",
+      "next_action": "none"
+    },
+    {
+      "capability": "public endpoints, webhooks, schedules",
+      "source": "none found",
+      "outcome": "none",
+      "status": "accepted",
+      "next_action": "none"
+    },
+    {
+      "capability": "cutover (domain)",
+      "source": "Wix hosting",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "user connects domain after publishing"
+    },
+    {
+      "capability": "verification",
+      "source": "-",
+      "outcome": "pending",
+      "status": "verified",
+      "next_action": "browser checks passed for public pages, forms, cart order, booking, account, owner area"
+    },
+    {
+      "capability": "storage: listing photos",
+      "source": "Wix media",
+      "outcome": "replace with Lovable Cloud storage (private bucket served through the app)",
+      "status": "verified",
+      "next_action": "none"
+    }
+  ]
+}

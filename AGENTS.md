@@ -52,3 +52,15 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Architecture
+
+- Public listing reads go through `src/lib/catalog.functions.ts` (server functions over a publishable-key client in `catalog.server.ts`), loaded with route loaders. Why: pages render on the server and are crawlable.
+- Visitor writes (contact, registration, order, booking) go through `src/lib/requests.functions.ts`, validated by the zod schemas in `requests.ts` and inserted with the service-role client; those tables have no anon or user insert policy. Why: guests can submit without widening RLS, and a signed-in user's id comes from the verified session only.
+- Orders are priced on the server by `priceOrder` in `src/lib/pricing.ts` from catalog rows, never from prices the browser sends. Why: the cart lives in `localStorage` and is untrusted.
+- Owner tools (`/admin`) use the browser Cloud client; RLS with `has_role(auth.uid(), 'admin')` enforces access. Roles live in `public.user_roles` and are granted by migration or SQL only, never from app code. Why: no self-promotion path.
+- Sign-in is Lovable Auth (`lovable.auth`), wired through `src/hooks/use-auth-actions.ts`; never call `supabase.auth`. Signed-in pages live under `src/routes/_authenticated/`.
+- Listing photos are in the private `listing-images` bucket and served by `src/routes/api/listing-image.$.ts`; store that route's path in `image_url`/`photo_url`. Why: public buckets are blocked in this workspace.
+- Search-param schemas use `z.unknown().transform(...)` with a fallback, not zod `.catch()`. Why: oxlint reads `.catch()` as a promise chain, and a bad URL value must not fail the page.
+- Styling: brand tokens (oklch) and the `.btn`, `.card`, `.chip`, `.wrap`, `.section` classes live in `src/styles.css`; pages use those instead of hard-coded colours. Site images are Lovable Assets pointers under `src/assets/`, listed in `src/lib/site.ts`.
+- Comments above functions are `//` lines, not JSDoc blocks. Why: the lint rules require full `@param`/`@returns` tags on every JSDoc block.
