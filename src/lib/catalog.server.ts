@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Database } from "@/integrations/supabase/types";
 
 import { likePattern } from "./catalog";
@@ -260,7 +261,8 @@ export async function fetchService(slug: string): Promise<Service | null> {
 }
 
 // Downloads one listing photo, or null when it does not exist.
+// Visitors cannot read storage directly, so the server reads the single named file for them.
 export async function downloadListingImage(name: string): Promise<Blob | null> {
-  const { data, error } = await publicClient().storage.from("listing-images").download(name);
+  const { data, error } = await supabaseAdmin.storage.from("listing-images").download(name);
   return error === null ? data : null;
 }
