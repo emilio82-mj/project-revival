@@ -22,6 +22,13 @@
       "when": 1796319404711,
       "tag": "0002_listing_images_server_only_read",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796557384076,
+      "tag": "0003_has_role_own_account_only",
+      "breakpoints": true
     }
   ]
 }

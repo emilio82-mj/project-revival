@@ -2,6 +2,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { useAuthActions } from "@/hooks/use-auth-actions";
+import { safeReturnPath } from "@/lib/return-path";
 import { pageMeta } from "@/lib/seo";
 
 // Search params come from the address bar, so a bad value is dropped instead of failing the page.
@@ -23,13 +24,6 @@ const loginSearchSchema = z.object({
     .default("login"),
   returnTo: optionalText,
 });
-
-function safeReturnPath(returnTo: string | undefined): string {
-  if (returnTo?.startsWith("/") === true && !returnTo.startsWith("//")) {
-    return returnTo;
-  }
-  return "/account";
-}
 
 export const Route = createFileRoute("/login")({
   validateSearch: loginSearchSchema,
