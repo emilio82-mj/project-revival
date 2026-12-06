@@ -4,6 +4,7 @@ import type { ErrorComponentProps } from "@tanstack/react-router";
 
 import { getBusiness } from "@/lib/catalog.functions";
 import { formatKsh } from "@/lib/pricing";
+import { safeWebsiteUrl } from "@/lib/safe-links";
 import { pageMeta } from "@/lib/seo";
 import { IMAGES } from "@/lib/site";
 
@@ -73,6 +74,7 @@ function ListingMissing() {
 function BusinessPage() {
   const { slug } = Route.useParams();
   const { data: business } = useSuspenseQuery(businessQuery(slug));
+  const website = safeWebsiteUrl(business.website);
 
   return (
     <>
@@ -119,9 +121,9 @@ function BusinessPage() {
                 </a>
               </li>
             )}
-            {business.website === null ? null : (
+            {website === null ? null : (
               <li>
-                <a href={business.website} className="text-blue" rel="noopener noreferrer">
+                <a href={website} className="text-blue" rel="noopener noreferrer">
                   Website
                 </a>
               </li>

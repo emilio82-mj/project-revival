@@ -64,3 +64,4 @@ them unused.
 - Search-param schemas use `z.unknown().transform(...)` with a fallback, not zod `.catch()`. Why: oxlint reads `.catch()` as a promise chain, and a bad URL value must not fail the page.
 - Styling: brand tokens (oklch) and the `.btn`, `.card`, `.chip`, `.wrap`, `.section` classes live in `src/styles.css`; pages use those instead of hard-coded colours. Site images are Lovable Assets pointers under `src/assets/`, listed in `src/lib/site.ts`.
 - Comments above functions are `//` lines, not JSDoc blocks. Why: the lint rules require full `@param`/`@returns` tags on every JSDoc block.
+- Links and files that come from listing data pass through `src/lib/safe-links.ts` before use: websites render only as http(s) links, and the photo route serves only the photo types listed there. Why: listing data is entered by hand or imported, and it is shown on the site's own address.
